@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7ee">
+  <title>부산중앙고등학교 급식 조회</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◍</span> 부산중앙고등학교</div>
+      <a class="source" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=1" target="_blank" rel="noopener">나이스 원본 데이터 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="hero-school">부산중앙고등학교</p>
+        <h1 id="title">급식 식단표</h1>
+        <p class="intro">날짜를 선택해 그날의 급식 메뉴를 확인하세요.</p>
+      </div>
+      <div class="hero-date" aria-hidden="true">
+        <span id="hero-day"></span>
+        <strong id="hero-date"></strong>
+      </div>
+    </section>
+
+    <section class="date-panel" aria-labelledby="date-heading">
+      <div class="date-toolbar">
+        <h2 id="date-heading">날짜 선택</h2>
+        <form id="date-form">
+          <input id="date" type="date" aria-label="급식 조회 날짜" min="0001-01-01" max="9999-12-31" required>
+          <button class="action" type="submit">조회</button>
+          <button class="today" id="today" type="button">오늘</button>
+        </form>
+      </div>
+      <div class="week-toolbar">
+        <button class="arrow" id="previous" type="button" aria-label="이전 주">‹</button>
+        <div class="week" id="week" role="group" aria-label="주간 날짜 선택"></div>
+        <button class="arrow" id="next" type="button" aria-label="다음 주">›</button>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="result-title">
+      <div class="result-heading">
+        <h2 id="result-title">급식 식단</h2>
+        <span id="result-date"></span>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="meals" class="meal-grid"></div>
+      <details id="allergens" class="allergens" hidden>
+        <summary>알레르기 번호 안내</summary>
+        <ol id="allergen-list"></ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">데이터 제공 · 나이스 교육정보 개방 포털</footer>
+</body>
+</html>

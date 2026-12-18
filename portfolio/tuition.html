@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242529">
+  <title>대학교 등록금 분석 · 교육 데이터 포트폴리오</title>
+  <link rel="stylesheet" href="/portfolio.css">
+  <script type="module" src="/tuition.js"></script>
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="title-capsule">portfolio / tuition</span>
+      <span class="window-mark" aria-hidden="true">↗</span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span> 포트폴리오</a>
+      <nav aria-label="주 메뉴">
+        <a href="/tuition" aria-current="page">등록금 분석</a>
+        <a href="/meals">급식정보 조회</a>
+      </nav>
+    </header>
+    <main class="detail">
+      <a class="back-link" href="/#projects">← 프로젝트</a>
+      <header class="detail-intro">
+        <p class="eyebrow"><i aria-hidden="true"></i> 2025–2026</p>
+        <h1>대학교 등록금 분석</h1>
+        <p>두 해 모두 등록금이 공시된 학교·캠퍼스의 금액을 비교합니다.</p>
+      </header>
+      <section class="analysis" aria-labelledby="analysis-title">
+        <div class="section-heading"><h2 id="analysis-title">등록금 비교</h2></div>
+        <div class="filters">
+          <label>학교 종류 <select id="school-type"><option value="">전체 학교 종류</option><option selected>대학교</option></select></label>
+          <label>지역 <select id="school-region"><option value="">전체 지역</option></select></label>
+          <label>학교·캠퍼스 <input id="school-search" type="search" placeholder="학교 이름 검색"></label>
+          <label>정렬 <select id="school-sort">
+            <option value="name">학교 이름순</option>
+            <option value="after">2026년 등록금 높은순</option>
+            <option value="change">증감액 높은순</option>
+          </select></label>
+        </div>
+        <div class="stats" aria-label="검색 결과 요약">
+          <div><span>2025년 평균</span><strong id="before-average">–</strong></div>
+          <div><span>2026년 평균</span><strong id="after-average">–</strong></div>
+          <div><span>평균 증감률</span><strong id="average-change">–</strong></div>
+        </div>
+        <p class="result-count" id="school-count" role="status">등록금 데이터를 불러오는 중입니다…</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="학교·캠퍼스별 등록금 비교표">
+          <table>
+            <thead><tr>
+              <th scope="col">학교·캠퍼스</th><th scope="col">지역</th><th scope="col">설립구분</th>
+              <th scope="col">2025년 (원)</th><th scope="col">2026년 (원)</th><th scope="col">증감액 (원)</th>
+            </tr></thead>
+            <tbody id="tuition-rows"></tbody>
+          </table>
+        </div>
+        <p class="source-note">원본의 등록금(D=B) 열을 사용했습니다. 학교명과 캠퍼스가 일치하고 두 해 모두 금액이 0원보다 큰 행을 비교합니다. 평균은 학교·캠퍼스별 단순평균입니다.</p>
+      </section>
+      <section class="source-section" aria-labelledby="source-title">
+        <div class="section-heading"><h2 id="source-title">보고서와 원본 자료</h2></div>
+        <div class="source-links">
+          <a href="/materials/report.pdf" target="_blank" rel="noopener">시각화 보고서 PDF <span aria-hidden="true">↗</span></a>
+          <a href="/materials/comparison.docx" download>비교 보고서 Word <span aria-hidden="true">↓</span></a>
+          <a href="/materials/motion.mp4" download>모션그래픽 MP4 <span aria-hidden="true">↓</span></a>
+          <a href="/materials/2025.xlsx" download>2025년 원본 Excel <span aria-hidden="true">↓</span></a>
+          <a href="/materials/2026.xlsx" download>2026년 원본 Excel <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="/">교육 데이터 포트폴리오</a><a href="/meals">급식정보 조회 →</a></footer>
+  </div>
+</body>
+</html>

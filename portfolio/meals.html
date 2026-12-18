@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242529">
+  <title>급식정보 조회 · 교육 데이터 포트폴리오</title>
+  <link rel="stylesheet" href="/portfolio.css">
+  <script type="module" src="/meals.js"></script>
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="title-capsule">portfolio / school meals</span>
+      <span class="window-mark" aria-hidden="true">↗</span>
+    </div>
+    <header class="site-header">
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span> 포트폴리오</a>
+      <nav aria-label="주 메뉴">
+        <a href="/tuition">등록금 분석</a>
+        <a href="/meals" aria-current="page">급식정보 조회</a>
+      </nav>
+    </header>
+    <main class="detail">
+      <a class="back-link" href="/#projects">← 프로젝트</a>
+      <header class="detail-intro meal-intro">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i> 부산중앙고등학교</p>
+          <h1>급식정보 조회</h1>
+          <p>날짜를 선택해 급식 메뉴와 영양정보를 확인하세요.</p>
+        </div>
+        <div class="date-badge" aria-hidden="true"><span id="hero-day"></span><strong id="hero-date"></strong></div>
+      </header>
+      <section class="date-panel" aria-labelledby="date-heading">
+        <div class="date-toolbar">
+          <h2 id="date-heading">날짜 선택</h2>
+          <form id="date-form">
+            <input id="date" type="date" aria-label="급식 조회 날짜" min="0001-01-01" max="9999-12-31" required>
+            <button class="button button-dark" type="submit">조회</button>
+            <button class="button button-light" id="today" type="button">오늘</button>
+          </form>
+        </div>
+        <div class="week-toolbar">
+          <button class="week-arrow" id="previous" type="button" aria-label="이전 주">‹</button>
+          <div class="week" id="week" role="group" aria-label="주간 날짜 선택"></div>
+          <button class="week-arrow" id="next" type="button" aria-label="다음 주">›</button>
+        </div>
+      </section>
+      <section class="results" aria-labelledby="result-title">
+        <div class="section-heading"><h2 id="result-title">급식 식단</h2><span id="result-date"></span></div>
+        <p id="status" role="status">급식 정보를 불러오는 중입니다…</p>
+        <div id="meals" class="meal-grid"></div>
+        <details id="allergens" class="allergens" hidden>
+          <summary>알레르기 번호 안내</summary>
+          <ol id="allergen-list"></ol>
+        </details>
+        <p class="source-note">데이터 제공 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2" target="_blank" rel="noopener">나이스 교육정보 개방 포털 ↗</a></p>
+      </section>
+    </main>
+    <footer class="site-footer"><a href="/">교육 데이터 포트폴리오</a><a href="/tuition">등록금 분석 →</a></footer>
+  </div>
+</body>
+</html>

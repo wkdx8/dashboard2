@@ -1,0 +1,13 @@
+{
+  "name": "education-data-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "대학교 등록금 분석과 부산중앙고등학교 급식 조회 포트폴리오",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:meals": "node work2/busan-meals/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
